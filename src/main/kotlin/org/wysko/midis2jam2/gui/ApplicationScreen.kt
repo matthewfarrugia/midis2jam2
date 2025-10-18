@@ -133,5 +133,10 @@ object TabFactory {
         parentScreen = settings,
     )
 
+    val cameraConfiguration = ApplicationScreen.ScreenWithoutTab(
+        name = "tab_camera",
+        parentScreen = settings,
+    )
+
     val tabs: List<ApplicationScreen.ScreenWithTab> = listOf(home, playlist, search, settings, about)
 }

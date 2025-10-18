@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$/** The amount of time to wait before transitioning to the next camera angle. */ private val WAIT_TIME = 3.seconds</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$/** The speed at which to transition from one camera angle to another. */ private const val MOVE_SPEED = (1 / 3f)</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** The amount of time that has passed since the last camera angle change. */ private var waiting = 0.seconds</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** The camera. */ private val cam get() = context.app.camera</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** The current amount of transition, from 0 to 1. */ private var x = 0f</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** The location at which the camera started at in this transition. */ private var startLocation: Vector3f = AutoCamPosition.GENERAL_A.location.clone()</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** The rotation at which the camera started at in this transition. */ private var startRotation: Quaternion = AutoCamPosition.GENERAL_A.rotation.clone()</ID>
+    <ID>CommentOverPrivateProperty:AutoCamController.kt$AutoCamController$/** True if the camera is currently moving to a new angle, false otherwise. */ private var moving = false</ID>
+    <ID>CommentOverPrivateProperty:BaritoneSax.kt$/** The amount to stretch the baritone sax. */ private const val STRETCH_FACTOR = 0.65f</ID>
+    <ID>CommentOverPrivateProperty:BaritoneSax.kt$/** The baritone sax fingering manager. */ private val FINGERING_MANAGER: PressedKeysFingeringManager = PressedKeysFingeringManager.from(BaritoneSax::class)</ID>
+    <ID>CommentOverPrivateProperty:Clarinet.kt$Clarinet.ClarinetClone$/** The bell stretcher. */ private val bellStretcher: BellStretcher = StandardBellStretcher(0.7f, Axis.Y, bell)</ID>
+    <ID>CommentOverPrivateProperty:Clarinet.kt$Clarinet.ClarinetClone$/** The bell. */ private val bell: Spatial = context.modelD("ClarinetHorn.obj", "ClarinetSkin.png").apply { geometry.attachChild(this) setLocalTranslation(0f, -20.7125f, 0f) }</ID>
+    <ID>CommentOverPrivateProperty:Claves.kt$Claves$/** Contains the left clave. */ private val rightClave = Striker( context = context, hits, context.modelD("Clave.obj", "Clave.bmp"), actualStick = false, ).apply { node.move(-1f, 0f, 0f) setParent(geometry) offsetStick { it.setLocalTranslation(2.5f, 0f, 0f) it.localRotation = Quaternion().fromAngles(0f, rad(20.0), 0f) } }</ID>
+    <ID>CommentOverPrivateProperty:Claves.kt$Claves$/** Contains the right clave. */ private val leftClaveNode = Node().apply { geometry.attachChild(this) }.also { it.attachChild( context.modelD("Clave.obj", "Clave.bmp").apply { setLocalTranslation(-2.5f, 0f, 0f) localRotation = Quaternion().fromAngles(0f, -rad(20.0), 0f) }, ) }</ID>
+    <ID>CommentOverPrivateProperty:FlyByCameraListenable.kt$FlyByCameraListenable$/** Determines the state of "dragging". That is, is the mouse being held down? */ private var dragging: Boolean = false set(value) { if (value) onUserInput("FLYCAM_RotateDrag") field = value }</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** "Seed" for X-value generation. */ private val rotXRand: Float</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** "Seed" for Y-value generation. */ private val rotYRand: Float</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** "Seed" for Z-value generation. */ private val rotZRand: Float</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** Contains all geometry for animation. */ private val animNode = Node()</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** Each set of lights on the helicopter. Each spatial is a plane that has the light texture for that note. */ private val lights: Array&lt;Spatial&gt;</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** The amount of height and random movement. */ private var force = 0.0</ID>
+    <ID>CommentOverPrivateProperty:Helicopter.kt$Helicopter$/** The rotor which spins. */ private val rotor = Node()</ID>
+    <ID>CommentOverPrivateProperty:HighQ.kt$/** The amount of time the laser should appear for when the laser gun shoots, expressed in seconds. */ private const val LASER_LIFE = 0.05</ID>
+    <ID>CommentOverPrivateProperty:HighQ.kt$HighQ$/** The green beam that "shoots" out of the laser gun. */ private val laserBeam: Spatial = context.modelD("ZapperLaser.obj", "Laser.bmp").apply { setMaterial( context.diffuseMaterial("Laser.bmp").apply { setColor("GlowColor", ColorRGBA.Green) }, ) shadowMode = RenderQueue.ShadowMode.Off cullHint = CullHint.Always // Start hidden setLocalTranslation(0f, 0f, -14f) }.also { geometry.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:HighQ.kt$HighQ$/** Timer for keeping track of how long the laser has been visible. */ private var laserShowTime = 0.0</ID>
+    <ID>CommentOverPrivateProperty:Key.kt$Key$/** Contains geometry for the "down" key. */ private val downNode: Node = Node()</ID>
+    <ID>CommentOverPrivateProperty:Key.kt$Key$/** Contains geometry for the "up" key. */ private val upNode: Node = Node()</ID>
+    <ID>CommentOverPrivateProperty:Oboe.kt$Oboe.OboeClone$/** The bell stretcher. */ private val bellStretcher: BellStretcher = StandardBellStretcher(0.7f, Axis.Y, bell)</ID>
+    <ID>CommentOverPrivateProperty:Oboe.kt$Oboe.OboeClone$/** The bell. */ private val bell = context.modelD("OboeHorn.obj", "OboeSkin.png").apply { geometry.attachChild(this) setLocalTranslation(0f, -20.7125f, 0f) }</ID>
+    <ID>CommentOverPrivateProperty:PercussionInstrument.kt$PercussionInstrument.Companion$/** How far the drum should travel when hit. */ private const val RECOIL_DISTANCE: Float = -2f</ID>
+    <ID>CommentOverPrivateProperty:PercussionInstrument.kt$PercussionInstrument.Companion$/** The unitless rate at which an instrument recoils. */ private const val DRUM_RECOIL_COMEBACK: Float = 22f</ID>
+    <ID>CommentOverPrivateProperty:SaxophoneClone.kt$/** The amount to rotate the sax by when playing. */ private const val ROTATION_FACTOR = 0.1f</ID>
+    <ID>CommentOverPrivateProperty:SaxophoneClone.kt$/** The number of keys on a saxophone. */ private const val NUMBER_OF_KEYS = 20</ID>
+    <ID>CommentOverPrivateProperty:SearchViewModel.kt$SearchViewModel.Companion$/** * Resource path to the general MIDI instruments file. */ private const val INSTRUMENTS_RESOURCE_PATH = "/instruments.txt"</ID>
+    <ID>CommentOverPrivateProperty:SquareClick.kt$SquareClick$/** Contains the square click pad. */ private val squareClickNode = Node().apply { attachChild( context.modelD("SquareShaker.obj", "Wood.bmp").apply { setLocalTranslation(0f, -2f, -2f) }, ) }.also { geometry.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:SquareClick.kt$SquareClick$/** Contains the stick. */ private val stick = Striker( context = context, strikeEvents = hits, stickModel = StickType.DRUM_SET_STICK, actualStick = false, ).apply { setParent(geometry) }</ID>
+    <ID>CommentOverPrivateProperty:Sticks.kt$Sticks$/** Contains the right stick. */ private val rightStickNode = Node().apply { attachChild( context.modelD("DrumSet_Stick.obj", "StickSkin.bmp").apply { setLocalTranslation(-2.5f, 0f, 0f) localRotation = Quaternion().fromAngles(0f, -rad(20.0), 0f) }, ) }.also { geometry.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:StringFamilyInstrument.kt$StringFamilyInstrument$/** The Bow node. */ private val bowNode = Node().apply { localScale = bowScale setLocalTranslation(0f, -4f, 1f) localRotation = Quaternion().fromAngles(rad(180.0), rad(180.0), rad(bowRotation)) cullHint = showBow.ch }.also { geometry.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:StringFamilyInstrument.kt$StringFamilyInstrument$/** The bow of this string instrument. */ private val bow: Spatial = context.modelD("ViolinBow.obj", "ViolinSkin.bmp").apply { bowNode.attachChild(this) }</ID>
+    <ID>CommentOverPrivateProperty:Surdo.kt$Surdo$/** The hand that rests or hovers above the drum. */ private val hand: Spatial = context.modelD("hand_left.obj", "hands.bmp").also { recoilNode.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:Tambourine.kt$Tambourine$/** Contains the empty hand (the one with no tambourine). */ private val emptyHandNode = Node().apply { attachChild( context.modelD("hand_right.obj", "hands.bmp").apply { setLocalTranslation(0f, 0f, -2f) localRotation = Quaternion().fromAngles(0f, 0f, FastMath.PI) }, ) }.also { geometry.attachChild(it) }</ID>
+    <ID>CommentOverPrivateProperty:Timbales.kt$Timbales$/** The left timbale anim node. */ private val lowTimbaleAnimNode = Node().also { it.attachChild(context.modelD("DrumSet_Timbale.obj", "DrumShell_Timbale.bmp")) }</ID>
+    <ID>CommentOverPrivateProperty:Timbales.kt$Timbales$/** The right timbale anim node. */ private val highTimbaleAnimNode = Node().also { it.attachChild( context.modelD("DrumSet_Timbale.obj", "DrumShell_Timbale.bmp").apply { scale(0.75f) }, ) }</ID>
+    <ID>CommentOverPrivateProperty:Tom.kt$Tom$/** The drum. */ private val drum = context.modelD(style.tomModel, style.shellTexture).apply { recoilNode.attachChild(this) localScale = Vector3f.UNIT_XYZ.clone().mult(pitch.scale) }</ID>
+    <ID>CommentOverPrivateProperty:Tom.kt$Tom$/** The stick. */ private val stick: Striker = Striker(context, hits, StickType.DRUM_SET_STICK).apply { setParent(recoilNode) }</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle$/** The long whistle. */ private val longWhistle: PercussionWhistle = PercussionWhistle(WhistleLength.LONG).apply { highestLevel.setLocalTranslation(-2f, 40f, -83f) highestLevel.localRotation = Quaternion().fromAngles(0f, rad(15.0), 0f) }.also { geometry.attachChild(it.highestLevel) }</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle$/** The short whistle. */ private val shortWhistle: PercussionWhistle = PercussionWhistle(WhistleLength.SHORT).apply { highestLevel.setLocalTranslation(-6f, 43f, -83f) highestLevel.localRotation = Quaternion().fromAngles(0f, rad(15.0), 0f) }.also { geometry.attachChild(it.highestLevel) }</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle.PercussionWhistle$/** How long this whistle should play for. */ private var duration = 0.0</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle.PercussionWhistle$/** The Anim node. */ private val animNode = Node().apply { highestLevel.attachChild(this) }.also { it.attachChild(context.modelR("Whistle.obj", "ShinySilver.bmp")) }</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle.PercussionWhistle$/** The Puffer. */ private val puffer: SteamPuffer = SteamPuffer( context, type = if (length == WhistleLength.LONG) Texture.Whistle else Texture.Normal, scale = 1.0, behavior = Behavior.Upwards, ).apply { root.setLocalTranslation(0f, 4f, 0f) root.localRotation = Quaternion().fromAngles(0f, -1.57f, 0f) }.also { animNode.attachChild(it.root) }</ID>
+    <ID>CommentOverPrivateProperty:Whistle.kt$Whistle.PercussionWhistle$/** The current amount of progress this whistle has made playing. */ private var progress = 0.0</ID>
+    <ID>CommentOverPrivateProperty:Woodblock.kt$Woodblock$/** The Left woodblock anim node. */ private val leftWoodblockNode = Node().apply { attachChild(context.modelD("WoodBlockHigh.obj", "SimpleWood.bmp")) }</ID>
+    <ID>CommentOverPrivateProperty:Woodblock.kt$Woodblock$/** The Right woodblock anim node. */ private val rightWoodblockNode = Node().apply { attachChild(context.modelD("WoodBlockLow.obj", "SimpleWood.bmp")) }</ID>
+    <ID>EndOfSentenceFormat:AcousticBass.kt$AcousticBass.PlayingStyle$ The acoustic bass can be played two ways in MIDI, arco (Contrabass) and pizzicato (Acoustic Bass) </ID>
+    <ID>EndOfSentenceFormat:HomeViewModel.kt$HomeViewModel$* Selects a MIDI device * * @param device The device to select.</ID>
+    <ID>EndOfSentenceFormat:HomeViewModel.kt$HomeViewModel$* Selects a soundbank * * @param soundbank The soundbank to select.</ID>
+    <ID>EndOfSentenceFormat:HomeViewModel.kt$HomeViewModel$* Specifies if the soundbank selector should be shown</ID>
+  </CurrentIssues>
+</SmellBaseline>

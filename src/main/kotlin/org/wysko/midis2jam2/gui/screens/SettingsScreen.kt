@@ -156,6 +156,13 @@ fun SettingsScreen(
                 openScreen(TabFactory.lyricsConfiguration)
             }
         )
+        SettingsListItem(
+            { Text(I18n["settings_features_camera_configuration"].value) },
+            { Text(I18n["settings_features_camera_configuration_description"].value) },
+            onOpenOptions = {
+                openScreen(TabFactory.cameraConfiguration)
+            }
+        )
         SettingsSectionHeader(I18n["settings_tweaks"].value)
         SettingsListItem(
             { Text(I18n["settings_tweaks_instruments_always_visible"].value) },

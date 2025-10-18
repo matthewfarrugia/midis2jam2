@@ -91,6 +91,7 @@ suspend fun main(args: Array<String>) {
     val soundBankConfigurationViewModel = SoundBankConfigurationViewModel.create()
     val synthesizerConfigurationViewModel = SynthesizerConfigurationViewModel.create()
     val lyricsConfigurationViewModel = LyricsConfigurationViewModel.create()
+//    val cameraConfigurationViewModel = CameraConfigurationViewModel.create()
     val midiDeviceViewModel = MidiDeviceViewModel.create()
 
     if (isRunningInApplicationMode()) {
@@ -230,7 +231,8 @@ suspend fun main(args: Array<String>) {
                                                     soundBankConfigurationViewModel.generateConfiguration(),
                                                     synthesizerConfigurationViewModel.generateConfiguration(),
                                                     midiDeviceViewModel.generateConfiguration(),
-                                                    lyricsConfigurationViewModel.generateConfiguration()
+                                                    lyricsConfigurationViewModel.generateConfiguration(),
+//                                                    cameraConfigurationViewModel.generateConfiguration()
                                                 ),
                                                 onStart = {
                                                     isLockPlayButton = true
@@ -269,7 +271,8 @@ suspend fun main(args: Array<String>) {
                                                     soundBankConfigurationViewModel.generateConfiguration(),
                                                     synthesizerConfigurationViewModel.generateConfiguration(),
                                                     midiDeviceViewModel.generateConfiguration(),
-                                                    lyricsConfigurationViewModel.generateConfiguration()
+                                                    lyricsConfigurationViewModel.generateConfiguration(),
+//                                                    cameraConfigurationViewModel.generateConfiguration()
                                                 ),
                                                 isShuffle = playlistViewModel.isShuffle.value,
                                                 onStart = {
@@ -329,6 +332,7 @@ suspend fun main(args: Array<String>) {
                 synthesizerConfigurationViewModel.generateConfiguration(),
                 midiDeviceViewModel.generateConfiguration(),
                 lyricsConfigurationViewModel.generateConfiguration()
+//                cameraConfigurationViewModel.generateConfiguration()
             ),
             onStart = {
                 SplashScreen.hide()
@@ -350,7 +354,8 @@ suspend fun main(args: Array<String>) {
  * @param backgroundConfigurationViewModel The view model for the background configuration screen.
  * @param graphicsConfigurationViewModel The view model for the graphics configuration screen.
  * @param soundbankConfigurationViewModel The view model for the soundbank configuration screen.
- * @param lyricsConfigurationViewModel The vire model for the lyrics configuration screen.
+ * @param lyricsConfigurationViewModel The view model for the lyrics configuration screen.
+ * @param cameraConfigurationViewModel The view model for the camera configuration screen.
  * @param playMidiFile Callback function called when the user clicks the play button.
  */
 @Composable
@@ -365,6 +370,7 @@ private fun SetupUi(
     synthesizerConfigurationViewModel: SynthesizerConfigurationViewModel,
     midiDeviceConfigurationViewModel: MidiDeviceViewModel,
     lyricsConfigurationViewModel: LyricsConfigurationViewModel,
+//    cameraConfigurationViewModel: CameraConfigurationViewModel,
     isLockPlayButton: Boolean = false,
     playMidiFile: () -> Unit,
     onPlayPlaylist: () -> Unit,
@@ -453,6 +459,12 @@ private fun SetupUi(
                         ) {
                             activeScreen = TabFactory.settings
                         }
+
+//                        TabFactory.cameraConfiguration -> CameraConfigurationScreen(
+//                            cameraConfigurationViewModel
+//                        ) {
+//                            activeScreen = TabFactory.settings
+//                        }
 
                         is ApplicationScreen.ScreenWithTab -> Unit
                         is ApplicationScreen.ScreenWithoutTab -> Unit
