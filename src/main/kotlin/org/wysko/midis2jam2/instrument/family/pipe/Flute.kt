@@ -49,7 +49,7 @@ class Flute(context: Midis2jam2, events: List<MidiEvent>) :
 
     init {
         // Flute positioning
-        geometry.setLocalTranslation(5f, 52f, -20f)
+        geometry.setLocalTranslation(50f, 52f, -5f)
         geometry.localRotation = Quaternion().fromAngles(rad(-80.0), rad(-53.0), rad(0.0))
     }
 }

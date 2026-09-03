@@ -59,7 +59,7 @@ abstract class FrettedInstrument protected constructor(
     events: List<MidiEvent>,
     protected val frettingEngine: FrettingEngine,
     protected val positioning: FrettedInstrumentPositioning,
-    private val numberOfStrings: Int,
+    protected val numberOfStrings: Int,
     instrumentBody: Pair<Spatial, String>,
 ) : SustainedInstrument(context, events) {
 
@@ -151,7 +151,7 @@ abstract class FrettedInstrument protected constructor(
         }
     }
 
-    private fun fretPressedOnString(string: Int): Int? {
+    protected fun fretPressedOnString(string: Int): Int? {
         val np = collector.currentTimedArcs.firstOrNull { notePeriodFretboardPosition[it]?.string == string }
         return np?.let {
             return if (!animatedStartedMap[it]!!) {

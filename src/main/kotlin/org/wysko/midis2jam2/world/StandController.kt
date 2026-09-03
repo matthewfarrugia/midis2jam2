@@ -32,15 +32,15 @@ context(Midis2jam2)
 class StandController {
     private val keyboardStand = with(root) {
         +modelD("PianoStand.obj", "RubberFoot.bmp").apply {
-            loc = v3(-50, 32, -6)
+            loc = v3(-50, 32, 20)
             rot = v3(0, 45, 0)
         }
     }
 
     private val malletStand = with(root) {
         +modelD("XylophoneLegs.obj", "RubberFoot.bmp").apply {
-            loc = v3(-25F, 22.2F, 23F)
-            rot = v3(0f, 33.7, 0f)
+            loc = v3(83F, 22.2F, -28F)
+            rot = v3(0f, -30, 0f)
             scale(2 / 3F)
         }
     }

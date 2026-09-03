@@ -35,31 +35,42 @@ enum class CameraAngle(locX: Float, locY: Float, locZ: Float, rotX: Float, rotY:
     CAMERA_1C(-59.5f, 90.8f, 94.4f, Utils.rad(23.9), Utils.rad(153.6), 0f),
 
     /** Camera 2A. */
-    CAMERA_2A(0f, 71.8f, 44.5f, Utils.rad(15.7), Utils.rad(224.9), 0f),
+    PIANO(-36f, 76f, 76f, 0.6651036f, -2.9693506f, -2.2574514E-4f),
+
+    PIANO2(-94f, 53f, 49f, 0.1998216f, 1.8659327f, -4.646182E-5f),
+
+    PIANOCLOSE(-51f, 46f, 44f, 0.67621094f, -3.1047125f, 2.5443733E-5f),
+
+    DRUMS(-20f, 50f, -15f, 0.35497627f, 2.7976146f, 2.514571E-5f),
 
     /** Camera 2B. */
-    CAMERA_2B(-35f, 76.4f, 33.6f, Utils.rad(55.8), Utils.rad(198.5), 0f),
+    UNDER_RIDE(51f, 28f, -44f, 0.06884311f, -1.991426f, 2.5462356E-5f),
+
+    OVERHEAD(2f, 100f, -11f, 0.84813946f, 3.1189075f, 2.5333837E-5f),
 
     /** Camera 3A. */
-    CAMERA_3A(-0.2f, 61.6f, 38.6f, Utils.rad(15.5), Utils.rad(180f), 0f),
+    TRUMPET(-132f, 57f, 25f, 0.29488835f, 1.9255301f, -2.3405254E-4f),
 
     /** Camera 3B. */
-    CAMERA_3B(-19.6f, 78.7f, 3.8f, Utils.rad(27.7), Utils.rad(163.8), 0f),
+    BASS(-84f, 75f, 29f, 0.42259726f, -3.029695f, 1.507066E-5f),
 
     /** Camera 4A. */
-    CAMERA_4A(0.2f, 81.1f, 32.2f, Utils.rad(21f), Utils.rad(131.8), Utils.rad(-0.5)),
+    GUITAR(23f, 59f, 99f, 0.38759914f, 2.7968838f, 1.05105326E-4f),
 
     /** Camera 4B. */
-    CAMERA_4B(35f, 25.4f, -19f, Utils.rad(-50f), Utils.rad(119f), Utils.rad(-2.5)),
+    VIBES(93f, 48f, 17f, 0.4006265f, -2.9072511f, -8.1382685E-5f),
 
     /** Camera 5. */
-    CAMERA_5(5f, 432f, 24f, Utils.rad(82.875f), Utils.rad(180f), 0f),
+    RECORDERS(-23f, 65f, 24f, 0.33905527f, -2.82559f, 3.729016E-5f),
+    FLUTES(106f, 73f, 26f, 0.43505472f, -2.0744383f, 2.345443E-5f),
 
     /** Camera 6A. */
-    CAMERA_6A(17f, 30.5f, 42.9f, Utils.rad(-6.7), Utils.rad(144.3), 0f),
+    FIDDLE(-22f, 49f, 66f, 0.24401537f, 2.5515766f, 2.9146671E-5f),
 
+    DRUMSANDBASS(26f, 27f, 11f, -0.004399145f, -2.4982612f, 2.534629E-5f),
+    VIBESANDGUITAR (-18f, 57f, 29f, 0.3861658f, 1.7639129f, -2.0891426E-5f),
     /** Camera 6B. */
-    CAMERA_6B(38.8f, 58.8f, 23.5f, 2.206f, -0.635f, 0.003f);
+    BACKSTAGE(112f, 135f, -144f, 0.57432926f, -0.7519919f, 2.7507544E-5f);
 
     /** The location of the camera. */
     val location: Vector3f = Vector3f(locX, locY, locZ)
@@ -95,23 +106,35 @@ enum class CameraAngle(locX: Float, locY: Float, locZ: Float, rotX: Float, rotY:
             "cam1_b" -> CAMERA_1B
             "cam1_c" -> CAMERA_1C
 
-            "cam2" -> if (currentCameraAngle == CAMERA_2A) CAMERA_2B else CAMERA_2A
-            "cam2_a" -> CAMERA_2A
-            "cam2_b" -> CAMERA_2B
+            "cam2" -> if (currentCameraAngle == PIANO) PIANO2 else PIANO
+            "cam2_a" -> PIANO
+            "cam2_b" -> PIANO2
+            "cam2_c" -> PIANOCLOSE
 
-            "cam3" -> if (currentCameraAngle == CAMERA_3A) CAMERA_3B else CAMERA_3A
-            "cam3_a" -> CAMERA_3A
-            "cam3_b" -> CAMERA_3B
+            "cam3" -> if (currentCameraAngle == BASS) TRUMPET else BASS
+            "cam3_a" -> BASS
+            "cam3_b" -> TRUMPET
 
-            "cam4" -> if (currentCameraAngle == CAMERA_4A) CAMERA_4B else CAMERA_4A
-            "cam4_a" -> CAMERA_4A
-            "cam4_b" -> CAMERA_4B
+            "cam4" -> if (currentCameraAngle == GUITAR) VIBES else GUITAR
+            "cam4_a" -> GUITAR
+            "cam4_b" -> VIBES
 
-            "cam5" -> CAMERA_5
+            "cam5" -> if (currentCameraAngle == RECORDERS) FLUTES else RECORDERS
+            "cam5_a" -> RECORDERS
+            "cam5_b" -> FLUTES
 
-            "cam6" -> if (currentCameraAngle == CAMERA_6A) CAMERA_6B else CAMERA_6A
-            "cam6_a" -> CAMERA_6A
-            "cam6_b" -> CAMERA_6B
+            "cam6" -> if (currentCameraAngle == FIDDLE) BACKSTAGE else FIDDLE
+            "cam6_a" -> FIDDLE
+            "cam6_b" -> BACKSTAGE
+
+            "cam7" -> if (currentCameraAngle == DRUMS) OVERHEAD else DRUMS
+            "cam7_a" -> DRUMS
+            "cam7_b" -> OVERHEAD
+            "cam7_c" -> UNDER_RIDE
+
+            "cam8" -> if (currentCameraAngle == DRUMSANDBASS) VIBESANDGUITAR else DRUMSANDBASS
+            "cam8_a" -> DRUMSANDBASS
+            "cam8_b" -> VIBESANDGUITAR
 
             "cam_reset" -> CAMERA_1A
             else -> CAMERA_1A // Shouldn't ever happen

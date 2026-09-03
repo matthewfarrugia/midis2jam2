@@ -245,7 +245,7 @@ object InstrumentAssignment {
             29 -> Guitar(context, events, GuitarType.Overdriven)
             30 -> Guitar(context, events, GuitarType.Distortion)
             31 -> Guitar(context, events, GuitarType.Harmonics)
-            32 -> AcousticBass(context, events, PlayingStyle.PIZZICATO)
+            32 -> AcousticBass(context, events, PlayingStyle.ARCO)
             33, 34, 36, 37 -> BassGuitar(context, events, BassGuitarType.Standard)
             35 -> BassGuitar(context, events, BassGuitarType.Fretless)
             38 -> BassGuitar(context, events, BassGuitarType.Synth1)

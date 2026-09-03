@@ -57,7 +57,7 @@ open class Keyboard(
     init {
         with(placement) {
             +context.modelD("PianoCase.obj", skin.file)
-            loc = v3(-50, 32, -6)
+            loc = v3(-50, 32, 20)
             rot = v3(0, 45, 0)
         }
     }

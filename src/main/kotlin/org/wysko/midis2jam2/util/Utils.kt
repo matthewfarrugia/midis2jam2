@@ -63,6 +63,8 @@ object Utils {
      */
     fun rad(deg: Float): Float = deg / 180 * FastMath.PI
 
+    fun ass(rad: Float): Float = rad * 180 / FastMath.PI
+
     /**
      * Converts an angle expressed in degrees to radians.
      *

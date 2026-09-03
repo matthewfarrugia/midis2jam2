@@ -16,6 +16,7 @@
  */
 package org.wysko.midis2jam2.instrument.family.strings
 
+import androidx.compose.ui.graphics.vector.VectorProperty
 import com.jme3.math.Quaternion
 import com.jme3.math.Vector3f
 import com.jme3.scene.Geometry
@@ -32,6 +33,7 @@ import org.wysko.midis2jam2.midi.contiguousGroups
 import org.wysko.midis2jam2.util.*
 import org.wysko.midis2jam2.util.Utils.rad
 import org.wysko.midis2jam2.world.STRING_GLOW
+import org.wysko.midis2jam2.world.camera.quaternionInterpolation
 import org.wysko.midis2jam2.world.modelD
 import kotlin.math.pow
 import kotlin.time.Duration
@@ -55,6 +57,7 @@ abstract class StringFamilyInstrument protected constructor(
     bowScale: Vector3f,
     openStringMidiNotes: IntArray,
     body: Spatial,
+    crazy: Boolean = false
 ) : FrettedInstrument(
     context,
     events,
@@ -103,6 +106,7 @@ abstract class StringFamilyInstrument protected constructor(
             this[3].setLocalTranslation(positioning.upperX[3], positioning.upperY, forward)
             this[3].localRotation = Quaternion().fromAngles(rad(-4.0), 0f, rad(1.69))
         }
+    var crazy = crazy
 
     override val lowerStrings: List<List<Spatial>> =
         List(4) {
@@ -170,12 +174,50 @@ abstract class StringFamilyInstrument protected constructor(
 
     private var isBowDown = false
     private val bowRaise = NumberSmoother(2f, 7.0)
-    private val dragIntensity = NumberSmoother(1f, 10.0)
+    private val dragIntensity = NumberSmoother(5f, 5.0)
+    private var targetY = Pair(0f, 0f)
+    private var targetRot = Pair(v3(0, 0, 0), v3(0, 0 ,0 ))
+    private var lastFret: Int = -1
+
+    /** The current amount of transition, from 0 to 1. */
+    private var transitionProgress: Float = 0f
+    private val transitionDuration = .5.seconds
+    private var transition = false
 
     private fun animateBow(time: Duration, delta: Duration) {
         val progress = groupCollector.currentTimedArcGroup?.calculateProgress(time) ?: (1.0)
 
-        bow.loc = v3(MAX_BOW_TRANSLATION, 0, 0) * bowGoesLeft.sign * (progress - 0.5) * dragIntensity.value
+        if (crazy) {
+            repeat(numberOfStrings) {
+                val fretted = fretPressedOnString(it)
+                if (fretted != null && it != lastFret) {
+                    targetY = Pair((-2..1).random().toFloat(), bow.loc.y)
+                    lastFret = it
+                    transitionProgress = 0f
+                    transition = true
+
+                    val target = when (it) {
+                        0 -> v3(0, -25, 10)
+                        1 -> v3(0, -15, 3)
+                        2 -> v3(0, -5, 0)
+                        3 -> v3(0, 3, 0)
+                        else -> v3(0, 0, 0)
+                    }
+                    targetRot = Pair(target, bow.rot)
+                }
+            }
+        }
+
+        bow.loc = v3(MAX_BOW_TRANSLATION, bow.loc.y, 0) * bowGoesLeft.sign * (progress - 0.5) * dragIntensity.value
+
+        if (transition) {
+            transitionProgress += (delta / transitionDuration).toFloat()
+            bow.loc = Vector3f().interpolateLocal(v3(bow.loc.x, targetY.second, bow.loc.z), v3(bow.loc.x, targetY.first, bow.loc.z), transitionProgress)
+            bow.rot = Vector3f().interpolateLocal(targetRot.second, targetRot.first, transitionProgress)
+        }
+        if (transitionProgress >= 1f) {
+            transition = false
+        }
 
         dragIntensity.tick(delta) {
             if (groupCollector.currentTimedArcGroup == null) {

@@ -32,14 +32,15 @@ class Fiddle(context: Midis2jam2, events: List<MidiEvent>) : StringFamilyInstrum
     180.0,
     Vector3f(1f, 1f, 1f),
     intArrayOf(55, 62, 69, 76),
-    context.modelD("Violin.obj", "FiddleSkin.png")
+    context.modelD("Violin.obj", "FiddleSkin.png"),
+    true
 ) {
     override fun adjustForMultipleInstances(delta: Duration) {
-        root.setLocalTranslation(20 * updateInstrumentIndex(delta), 0f, 0f)
+        root.setLocalTranslation(20 * updateInstrumentIndex(delta), -30f, 50f)
     }
 
     init {
-        geometry.setLocalTranslation(-10f, 67f, -15f)
+        geometry.setLocalTranslation(0f, 67f, -15f)
         geometry.setLocalScale(1f)
         geometry.localRotation = Quaternion().fromAngles(rad(-130.0), rad(-174.0), rad(-28.1))
     }

@@ -7,7 +7,7 @@
 	{
 		"name": "cam2",
 		"key": "KEY_2",
-		"multi": 2
+		"multi": 3
 	},
 	{
 		"name": "cam3",
@@ -21,11 +21,22 @@
 	},
 	{
 		"name": "cam5",
-		"key": "KEY_5"
+		"key": "KEY_5",
+		"multi": 2
 	},
 	{
 		"name": "cam6",
 		"key": "KEY_6",
+		"multi": 2
+	},
+	{
+		"name": "cam7",
+		"key": "KEY_7",
+		"multi": 3
+	},
+	{
+		"name": "cam8",
+		"key": "KEY_8",
 		"multi": 2
 	},
 	{

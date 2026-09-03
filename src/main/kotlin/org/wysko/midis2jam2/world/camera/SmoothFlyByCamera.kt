@@ -26,6 +26,10 @@ import org.wysko.midis2jam2.Midis2jam2
 import org.wysko.midis2jam2.starter.configuration.SettingsConfiguration
 import org.wysko.midis2jam2.starter.configuration.getType
 import org.wysko.midis2jam2.util.Utils
+import org.wysko.midis2jam2.util.logger
+import org.wysko.midis2jam2.util.v3
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.time.Duration
 import kotlin.time.DurationUnit.SECONDS
 
@@ -88,14 +92,53 @@ class SmoothFlyByCamera(
     }
 
     init {
-        setTargetTransform(Vector3f(-2f, 92f, 134f), Quaternion().fromAngles(Utils.rad(18.44f), Utils.rad(180f), 0f))
+        setTargetTransform(
+//            Vector3f(-2f, 92f, 134f),
+//            Quaternion().fromAngles(Utils.rad(18.44f), Utils.rad(180f), 0f)
+            CameraAngle.UNDER_RIDE.location,
+            CameraAngle.UNDER_RIDE.rotation
+//            v3(-36f, 76f, 76f),
+//            Quaternion().fromAngles(0.6651036f, -2.9693506f, -2.2574514E-4f)
+        )
     }
+
+    private var angle = 0f // Current angle in radians
+    private val speed = -1f // Angular speed (radians per second)
+    private val radius = 150f // Distance from the center
+    private val target = Vector3f(0f, 30f, -20f) // Point to orbit around
+
+    private var lastLocation: Vector3f = v3(0, 0, 0)
+    private var lastRotation: Quaternion = Quaternion.ZERO
 
     /**
      * Updates the camera's location and rotation to slowly move towards the dummy camera's location and rotation.
      */
     fun tick(delta: Duration) {
         if (!isEnabled) return
+
+//        val tpf: Float = delta.inWholeNanoseconds / 1000000000f
+//
+//        // Increase the angle over time (tpf = time per frame)
+//        angle += speed * tpf;
+//
+//
+//        // Calculate new camera position in a circular path
+//        val camX = target.x + radius * cos(angle.toDouble()).toFloat()
+//        val camZ = target.z + radius * sin(angle.toDouble()).toFloat()
+//        val camY = 80f // optional height offset
+//
+//        dummyCamera.location.set(Vector3f(camX, camY, camZ))
+//        dummyCamera.lookAt(target, Vector3f.UNIT_Y);
+//        cam.lookAt(target, Vector3f.UNIT_Y);
+
+//            positiveX = !positiveX
+//        }
+//        val x = if (positiveX) dummyCamera.location.x + 1f else dummyCamera.location.x - 1f
+
+//        dummyCamera.location.set(v3(dummyCamera.location.x + 1, dummyCamera.location.y, z))
+//        dummyCamera.rotation.set(Quaternion().fromAngles(Utils.rad(18.44), Utils.rad(yAngle), 0f))
+
+//        yAngle = yAngle + 0.5f
 
         with(context.app.camera) {
             if (actLikeNormalFlyByCamera) {

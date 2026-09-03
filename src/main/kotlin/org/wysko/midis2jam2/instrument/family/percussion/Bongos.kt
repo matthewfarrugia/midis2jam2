@@ -51,7 +51,7 @@ class Bongos(
     init {
         // Left bongo node
         Node().apply {
-            move(-38.3f, 40.2f, -54.5f)
+            move(-38.3f, 20.2f, -54.5f)
             localRotation = Quaternion().fromAngles(Utils.rad(32.9), Utils.rad(68.1), Utils.rad(-0.86))
             attachChild(leftBongoAnimNode)
             geometry.attachChild(this)
@@ -59,7 +59,7 @@ class Bongos(
 
         // Right bongo node
         Node().apply {
-            move(-35.9f, 40.4f, -62.6f)
+            move(-35.9f, 20.4f, -62.6f)
             localRotation = Quaternion().fromAngles(Utils.rad(32.7), Utils.rad(61.2), Utils.rad(-3.6))
             attachChild(rightBongoAnimNode)
             geometry.attachChild(this)

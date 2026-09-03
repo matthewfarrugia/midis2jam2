@@ -49,8 +49,8 @@ class Trumpet(context: Midis2jam2, eventList: List<MidiEvent>, type: TrumpetType
 
     init {
         with(placement) {
-            loc = v3(-36.5, 60, 10)
-            rot = v3(-2.0, 90.0, 0)
+            loc = v3(-100, 40, 0)
+            rot = v3(-2.0, 50.0, 0)
         }
     }
 
@@ -86,8 +86,8 @@ class Trumpet(context: Midis2jam2, eventList: List<MidiEvent>, type: TrumpetType
         }
 
         override fun adjustForPolyphony(delta: Duration) {
-            root.rot = v3(0, -10, 0) * indexForMoving()
-            root.loc = v3(0, -1, 0) * indexForMoving()
+            root.rot = v3(0, -20, 0) * indexForMoving()
+            root.loc = v3(-4, 0, 0) * indexForMoving()
         }
     }
 

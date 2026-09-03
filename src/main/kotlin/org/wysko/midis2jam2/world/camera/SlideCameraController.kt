@@ -22,6 +22,7 @@ import com.jme3.math.Vector3f
 import com.jme3.util.TempVars
 import org.wysko.midis2jam2.Midis2jam2
 import org.wysko.midis2jam2.util.Utils
+import org.wysko.midis2jam2.util.logger
 import org.wysko.midis2jam2.util.v3
 import org.wysko.midis2jam2.world.camera.SlideCameraController.Direction.Clockwise
 import org.wysko.midis2jam2.world.camera.SlideCameraController.Direction.CounterClockwise
@@ -49,6 +50,9 @@ class SlideCameraController(private val context: Midis2jam2) {
     private var trackPosition = 0.0
     private var isApplyBrakes = false
     private var trackPositionWhenBrakesApplied = 0.0
+
+    private var lastLocation: Vector3f = v3(0, 0, 0)
+    private var lastRotation: Quaternion = Quaternion.ZERO
 
     /**
      * Called every frame.
@@ -88,6 +92,15 @@ class SlideCameraController(private val context: Midis2jam2) {
                         (DAMPENING * 5 * delta.toDouble(SECONDS)).toFloat()
                     )
                     normalizeLocal()
+                }
+
+                if (location != lastLocation) {
+                    lastLocation = location
+                    logger().info("CAM - LOC: $location")
+                }
+                if (rotation != lastRotation) {
+                    lastRotation = rotation
+                    logger().info("CAM - ROT: $rotation")
                 }
             }
         }

@@ -78,7 +78,7 @@ class Mallets(
         }.onEach { geometry += it.root }
 
     init {
-        placement.loc = v3(18, 0, -5)
+        placement.loc = v3(130, 0, 0)
         with(geometry) {
             +context.modelD("XylophoneCase.obj", "Black.bmp").apply {
                 setLocalScale(MALLET_CASE_SCALE)
@@ -105,7 +105,7 @@ class Mallets(
     override fun adjustForMultipleInstances(delta: Duration) {
         val index = updateInstrumentIndex(delta) - 2
         geometry.loc = v3(-53, 26.5 + (2 * index), 0)
-        placement.rot = v3(0, -18 * index, 0)
+        placement.rot = v3(0, 16 * index, 0)
     }
 
     /**

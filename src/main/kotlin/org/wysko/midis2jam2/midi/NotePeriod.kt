@@ -126,7 +126,7 @@ fun List<TimedArc>.contiguousGroups(): List<TimedArcGroup> {
     }
 
     this.forEach { notePeriod ->
-        notePeriod.register(currentGroup.isNotEmpty() && notePeriod.startTime >= furthestTime)
+        notePeriod.register(currentGroup.isNotEmpty())
     }
 
     if (currentGroup.isNotEmpty()) {

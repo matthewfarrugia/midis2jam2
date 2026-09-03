@@ -52,7 +52,7 @@ class AcousticBass(context: Midis2jam2, events: List<MidiEvent>, style: PlayingS
     }
 
     init {
-        placement.setLocalTranslation(-50f, 46f, -95f)
+        placement.setLocalTranslation(-95f, 40f, -55f)
         geometry.setLocalScale(2.5f)
         geometry.localRotation = Quaternion().fromAngles(rad(-15.0), rad(45.0), 0f)
     }

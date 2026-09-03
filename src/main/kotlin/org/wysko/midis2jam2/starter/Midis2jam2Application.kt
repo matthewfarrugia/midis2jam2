@@ -18,6 +18,8 @@
 package org.wysko.midis2jam2.starter
 
 import com.jme3.app.SimpleApplication
+import com.jme3.math.Quaternion
+import com.jme3.math.Vector3f
 import com.jme3.post.FilterPostProcessor
 import com.jme3.post.filters.BloomFilter
 import com.jme3.post.filters.BloomFilter.GlowMode.Objects
@@ -27,19 +29,20 @@ import com.jme3.shadow.EdgeFilteringMode
 import com.jme3.system.lwjgl.LwjglContext
 import org.wysko.kmidi.midi.TimeBasedSequence.Companion.toTimeBasedSequence
 import org.wysko.kmidi.midi.reader.StandardMidiFileReader
-import org.wysko.kmidi.midi.reader.StandardMidiFileReader.Policies
-import org.wysko.kmidi.midi.reader.StandardMidiFileReader.Policies.UnexpectedEndOfFileExceptionPolicy.AllowDirty
 import org.wysko.kmidi.midi.reader.readFile
 import org.wysko.midis2jam2.DesktopMidis2jam2
 import org.wysko.midis2jam2.starter.configuration.Configuration
 import org.wysko.midis2jam2.starter.configuration.GraphicsConfiguration
 import org.wysko.midis2jam2.starter.configuration.QualityScale
 import org.wysko.midis2jam2.starter.configuration.find
+import org.wysko.midis2jam2.util.logger
+import org.wysko.midis2jam2.util.v3
 import org.wysko.midis2jam2.world.LightingSetup
 import java.io.File
 import javax.sound.midi.MidiDevice
 import javax.sound.midi.Sequencer
 import javax.sound.midi.Synthesizer
+import kotlin.math.roundToInt
 
 internal class Midis2jam2Application(
     private val file: File,
@@ -52,6 +55,26 @@ internal class Midis2jam2Application(
     fun execute() {
         applyConfigurations(configurations)
         start()
+    }
+
+    private var lastLocation: Vector3f = v3(0, 0, 0)
+    private var lastRotation: Quaternion = Quaternion.ZERO
+
+    override fun simpleUpdate(tpf: Float) {
+        super.simpleUpdate(tpf)
+
+        val location = cam.location
+        val rotation = cam.rotation
+        if (!location.isSimilar(lastLocation, 1f)) {
+            lastLocation = location.clone()
+            val angles = rotation.toAngles(null)
+            logger().info("CAM: (${location.x.toInt()}f, ${location.y.toInt()}f, ${location.z.toInt()}f, ${angles[0]}f, ${angles[1]}f, ${angles[2]}f)")
+        }
+        if (!rotation.isSimilar(lastRotation, .01f)) {
+            lastRotation = rotation.clone()
+            val angles = rotation.toAngles(null)
+            logger().info("CAM: (${location.x.toInt()}f, ${location.y.toInt()}f, ${location.z.toInt()}f, ${angles[0]}f, ${angles[1]}f, ${angles[2]}f)")
+        }
     }
 
     override fun simpleInitApp() {
