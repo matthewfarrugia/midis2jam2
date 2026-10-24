@@ -22,8 +22,12 @@ import com.jme3.app.SimpleApplication
 import com.jme3.app.state.AbstractAppState
 import com.jme3.renderer.ViewPort
 import org.wysko.midis2jam2.manager.BaseManager
+import org.wysko.midis2jam2.manager.PlaybackManager
+import org.wysko.midis2jam2.manager.PlaybackManager.Companion.time
 import org.wysko.midis2jam2.util.logger
 import java.io.File
+import kotlin.math.floor
+import kotlin.time.DurationUnit
 
 internal class VideoExportAppState(
     private val audioFile: File,
@@ -43,15 +47,30 @@ internal class VideoExportAppState(
     private val outputFile = File(settings.outputFilepath)
 
     fun attachTo(app: SimpleApplication) {
-        app.setTimer(FixedStepTimer(settings.framesPerSecond))
+        // Offline only: pinning the simulation clock to the frame rate is what makes every frame capturable, but
+        // it also decouples the performance from wall clock, which realtime recording must not do.
+        if (!settings.isRealtime) app.setTimer(FixedStepTimer(settings.framesPerSecond))
 
         processor = VideoCaptureProcessor(
             sink = { renderWidth, renderHeight ->
                 FfmpegSink(
-                    outputFile, renderWidth, renderHeight, audioFile, framesPerSecond = settings.framesPerSecond,
+                    outputFile,
+                    renderWidth,
+                    renderHeight,
+                    audioFile,
+                    framesPerSecond = settings.framesPerSecond,
                 )
             },
             frameLimit = totalFrames,
+            backpressure = when {
+                // Blocking on the encoder would pace the render loop to ffmpeg and ruin the live view.
+                settings.isRealtime -> BackpressurePolicy.Drop
+                else -> BackpressurePolicy.Block
+            },
+            frameClock = when {
+                settings.isRealtime -> ::currentFrameSlot
+                else -> null
+            },
         )
         captureViewPort = app.renderManager.lastEnabledPostView()
         captureViewPort.addProcessor(processor)
@@ -59,9 +78,19 @@ internal class VideoExportAppState(
 
         logger().debug(
             "Exporting $totalFrames frames at ${settings.framesPerSecond} fps, " +
-                "${settings.width}x${settings.height} from a ${settings.width}x${settings.height}, " +
-                "to ${outputFile.absolutePath}"
+                "${settings.width}x${settings.height}, " +
+                "${if (settings.isRealtime) "realtime" else "offline"}, to ${outputFile.absolutePath}"
         )
+    }
+
+    /**
+     * The output frame slot the performance currently occupies. Frame 0 is the start of the intro, which is where
+     * [OfflineAudioRenderer] also starts the audio bounce, so keying frames to this clock holds video and audio
+     * together however unevenly the renderer delivers frames.
+     */
+    private fun currentFrameSlot(): Int {
+        val elapsed = app.time + PlaybackManager.introLength
+        return floor(elapsed.toDouble(DurationUnit.SECONDS) * settings.framesPerSecond).toInt()
     }
 
     override fun update(tpf: Float) {
@@ -76,17 +105,20 @@ internal class VideoExportAppState(
             return
         }
 
-        val captured = processor.framesCaptured
-        if (captured != lastReportedFrame) {
-            lastReportedFrame = captured
-            onProgress(captured, totalFrames)
+        val committed = processor.framesCommitted
+        if (committed != lastReportedFrame) {
+            lastReportedFrame = committed
+            onProgress(committed, totalFrames)
         }
 
-        if (captured >= totalFrames) {
+        if (committed >= totalFrames) {
             isStopping = true
             processor.finish()
-            logger().debug("Export complete: exported ${outputFile.absolutePath}")
-            onComplete(outputFile, captured)
+            logger().debug(
+                "Export complete: exported ${outputFile.absolutePath} ($committed frames, " +
+                    "${processor.framesDuplicated} duplicated, ${processor.framesDropped} dropped)"
+            )
+            onComplete(outputFile, committed)
             application.stop() // force stop if video recording is done
         }
     }

@@ -45,11 +45,13 @@ internal fun exportLength(sequence: TimeBasedSequence, settings: ExportSettings)
 }
 
 internal fun AppSettings.applyExportOverrides(settings: ExportSettings) {
-    isVSync = false
-    frameRate = -1
+    if (!settings.isRealtime) {
+        isVSync = false
+        frameRate = -1
+        setUseJoysticks(false)
+    }
     isFullscreen = false
     isResizable = false
     width = settings.width
     height = settings.height
-    setUseJoysticks(false)
 }

@@ -26,6 +26,7 @@ data class ExportSettings(
     val height: Int = DEFAULT_HEIGHT,
     val framesPerSecond: Int = DEFAULT_FRAMES_PER_SECOND,
     val maxSeconds: Double? = null,
+    val isRealtime: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_WIDTH: Int = 1920

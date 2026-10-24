@@ -69,6 +69,7 @@ object CmdStart : KoinComponent {
             height = height,
             framesPerSecond = option("--fps")?.toIntOrNull() ?: ExportSettings.DEFAULT_FRAMES_PER_SECOND,
             maxSeconds = option("--seconds")?.toDoubleOrNull(),
+            isRealtime = option("--realtime")?.toBoolean() == true
         )
     }
 

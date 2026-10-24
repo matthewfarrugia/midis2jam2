@@ -102,7 +102,7 @@ internal class FfmpegSink(
         addAll(listOf("-f", "rawvideo", "-pix_fmt", "bgra", "-s", "${width}x$height"))
         addAll(listOf("-framerate", framesPerSecond.toString(), "-i", "-"))
         addAll(listOf("-i", audioFile.name, "-c:a", "aac", "-b:a", "448k"))
-        addAll(listOf("-c:v", "libx264", "-preset", "medium", "-crf", quality.toString()))
+        addAll(listOf("-c:v", "libx264", "-preset", "veryfast", "-crf", quality.toString()))
         addAll(listOf("-pix_fmt", "yuv420p"))
         addAll(listOf("-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"))
         addAll(listOf("-movflags", "+faststart"))
